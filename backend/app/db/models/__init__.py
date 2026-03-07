@@ -15,3 +15,4 @@ from .tax import TaxCode
 from .receipt import SalesReceipt, SalesReceiptInvoice
 from .extra_docs import WithholdingReceipt, CreditNote, DebitNote, ReturnNote, ActivityLog
 from .credentials import ApiCredential, EInvoiceCredential
+from .industry_ext import Ingredient, WaiterShift

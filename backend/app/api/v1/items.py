@@ -7,8 +7,9 @@ from datetime import datetime
 
 from app.db.session import get_db
 from app.db.models.item import Item
+from app.db.models.industry_ext import Ingredient
 from app.db.models.user import User
-from app.schemas.item import ItemCreate, ItemRead
+from app.schemas.item import ItemCreate, ItemRead, IngredientCreate, IngredientRead
 from app.api.deps import get_current_user
 
 router = APIRouter()
@@ -108,3 +109,39 @@ async def delete_item(
     await db.delete(item)
     await db.commit()
     return {"message": "Item deleted successfully"}
+
+
+@router.post('/{item_id}/ingredients', response_model=IngredientRead)
+async def add_ingredient(
+    item_id: UUID,
+    payload: IngredientCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Add an ingredient or BOM component to an item"""
+    tenant_id = current_user.tenant_id if hasattr(current_user, 'tenant_id') and current_user.tenant_id else None
+
+    ingredient = Ingredient(
+        id=uuid4(),
+        tenant_id=tenant_id,
+        parent_item_id=item_id,
+        component_item_id=payload.component_item_id,
+        quantity=payload.quantity,
+        unit=payload.unit,
+        configuration_name=payload.configuration_name
+    )
+    db.add(ingredient)
+    await db.commit()
+    await db.refresh(ingredient)
+    return ingredient
+
+@router.get('/{item_id}/ingredients', response_model=List[IngredientRead])
+async def list_ingredients(
+    item_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """List ingredients/BOM components for an item"""
+    stmt = select(Ingredient).where(Ingredient.parent_item_id == item_id)
+    res = await db.execute(stmt)
+    return list(res.scalars().all())

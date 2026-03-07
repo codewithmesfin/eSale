@@ -2,6 +2,22 @@ import os
 import asyncio
 import pytest
 from httpx import AsyncClient, ASGITransport
+from sqlalchemy import types
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.schema import CreateColumn
+from sqlalchemy.ext.compiler import compiles
+
+@compiles(types.UUID, 'sqlite')
+def compile_uuid_sqlite(type_, compiler, **kw):
+    return "CHAR(32)"
+
+@compiles(types.JSON, 'sqlite')
+def compile_json_sqlite(type_, compiler, **kw):
+    return "TEXT"
+
+@compiles(JSONB, 'sqlite')
+def compile_jsonb_sqlite(type_, compiler, **kw):
+    return "TEXT"
 
 # Force SQLite for tests to avoid asyncpg loop issues
 os.environ.setdefault('DATABASE_URL', 'sqlite+aiosqlite:///./test.db')

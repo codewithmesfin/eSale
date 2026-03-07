@@ -5,7 +5,7 @@ from app.api.v1 import (
     tax_codes, auth, api_credentials, einvoice_credentials, parties, payment_methods,
     invoice_payments, sales_receipt_invoices, role_permissions, tenant_users,
     withholdings, credit_notes, debit_notes, returns, activity_logs,
-    orders, pos_terminals, pos_shifts, reports
+    orders, pos_terminals, pos_shifts, reports, restaurant
 )
 from app.api.deps import get_current_user
 
@@ -50,3 +50,4 @@ api_router.include_router(orders.router, prefix="/orders", tags=["orders"], depe
 api_router.include_router(pos_terminals.router, prefix="/pos-terminals", tags=["pos-terminals"], dependencies=protected)
 api_router.include_router(pos_shifts.router, prefix="/pos-shifts", tags=["pos-shifts"], dependencies=protected)
 api_router.include_router(reports.router, prefix="/reports", tags=["reports"], dependencies=protected)
+api_router.include_router(restaurant.router, prefix="/restaurant", tags=["restaurant"], dependencies=protected)
