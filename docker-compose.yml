@@ -1,0 +1,79 @@
+version: '3.9'
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: development
+    container_name: esales_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - web
+    command: ["npm", "run", "dev"]
+
+  web:
+    build: ./backend
+    container_name: esales_web
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./backend:/app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  worker:
+    build: ./backend
+    container_name: esales_worker
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./backend:/app
+    command: ["celery", "-A", "app.tasks.celery_app.celery_app", "worker", "--loglevel=INFO"]
+
+  beat:
+    build: ./backend
+    container_name: esales_beat
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - worker
+      - redis
+    volumes:
+      - ./backend:/app
+    command: ["celery", "-A", "app.tasks.celery_app.celery_app", "beat", "--loglevel=INFO"]
+
+  db:
+    image: postgres:15-alpine
+    container_name: esales_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-esales}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-esales}
+      POSTGRES_DB: ${POSTGRES_DB:-esales}
+    ports:
+      - "5432:5432"
+    volumes:
+      - esales_pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: esales_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  esales_pgdata:
