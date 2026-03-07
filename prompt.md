@@ -122,3 +122,7 @@ You are acting as:
 - Senior PostgreSQL + ORM Expert  
 
 Your task: **Generate this project scaffold with all dependencies and best practices.**
+
+
+
+Test all endpoints. And finally create a postman collections with all paylods with example data so that the frontend developer can easily connect each endpoint to frontend. Make sure first all endpoints are tested and working correctly. 

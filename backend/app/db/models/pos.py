@@ -5,9 +5,10 @@ from app.db.models.base import Base
 
 
 class ItemVariant(Base):
-    """Item variants for products with different sizes, colors, etc."""
+    """Item variants for products with different sizes, colors, etc. - DOCUMENT.md item_variants"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))  # DOCUMENT.md field
     item_id = Column(UUID(as_uuid=True), ForeignKey('item.id', ondelete='CASCADE'))
     sku = Column(String(100), nullable=False)
     barcode = Column(String(100))
@@ -24,12 +25,14 @@ class ItemVariant(Base):
 
 
 class Order(Base):
-    """Customer orders"""
+    """Customer orders - DOCUMENT.md orders table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))
     order_number = Column(String(100), nullable=False)
     customer_id = Column(UUID(as_uuid=True), ForeignKey('party.id', ondelete='RESTRICT'))
     status = Column(String(20), default='pending')  # pending, confirmed, processing, shipped, delivered, cancelled
+    total = Column(Numeric(18, 2), default=0)  # DOCUMENT.md: total field
     order_date = Column(DateTime(timezone=True), server_default=func.now())
     expected_delivery_date = Column(DateTime(timezone=True))
     subtotal = Column(Numeric(18, 2), default=0)
@@ -43,20 +46,23 @@ class Order(Base):
 
 
 class OrderItem(Base):
-    """Order line items"""
+    """Order line items - DOCUMENT.md order_items table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
     order_id = Column(UUID(as_uuid=True), ForeignKey('order.id', ondelete='CASCADE'))
     item_id = Column(UUID(as_uuid=True), ForeignKey('item.id', ondelete='RESTRICT'))
     item_variant_id = Column(UUID(as_uuid=True), ForeignKey('itemvariant.id', ondelete='SET NULL'))
+    bom_id = Column(UUID(as_uuid=True), ForeignKey('billofmaterials.id'))  # DOCUMENT.md: bom_id
     line_number = Column(Integer, nullable=False)
     product_description = Column(Text)
     quantity = Column(Numeric(18, 2), nullable=False)
     unit = Column(String(20))
     unit_price = Column(Numeric(18, 2), default=0)
     discount = Column(Numeric(18, 2), default=0)
+    excise_tax_value = Column(Numeric(18, 2), default=0)  # DOCUMENT.md field
     tax_code = Column(String(50))
     tax_amount = Column(Numeric(18, 2), default=0)
+    pre_tax_value = Column(Numeric(18, 2), default=0)  # DOCUMENT.md field
     total_line_amount = Column(Numeric(18, 2), default=0)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     __table_args__ = (
@@ -65,9 +71,10 @@ class OrderItem(Base):
 
 
 class POSTerminal(Base):
-    """Point of Sale Terminals"""
+    """Point of Sale Terminals - DOCUMENT.md pos_terminals table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))
     name = Column(String(100), nullable=False)
     terminal_code = Column(String(50), unique=True)
     location = Column(String(255))
@@ -76,9 +83,10 @@ class POSTerminal(Base):
 
 
 class POSShift(Base):
-    """POS Shift - opening and closing cash tracking"""
+    """POS Shift - opening and closing cash tracking - DOCUMENT.md pos_shifts table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))
     pos_terminal_id = Column(UUID(as_uuid=True), ForeignKey('posterminal.id', ondelete='RESTRICT'))
     opened_by = Column(UUID(as_uuid=True), ForeignKey('user.id'))
     opened_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -93,8 +101,8 @@ class POSShift(Base):
 
 
 class POSShiftTransaction(Base):
-    """Transactions within a POS shift"""
-    id = Column(UUID(as_uuid=True), primary_key=True)
+    """Transactions within a POS shift - DOCUMENT.md pos_shift_transactions table"""
+    id = Column(Integer, primary_key=True, autoincrement=True)  # BIGSERIAL in DOC
     shift_id = Column(UUID(as_uuid=True), ForeignKey('posshift.id', ondelete='CASCADE'))
     invoice_id = Column(UUID(as_uuid=True), ForeignKey('invoice.id', ondelete='SET NULL'))
     payment_id = Column(UUID(as_uuid=True), ForeignKey('payment.id', ondelete='SET NULL'))

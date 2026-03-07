@@ -5,7 +5,7 @@ from app.api.v1 import (
     tax_codes, auth, api_credentials, einvoice_credentials, parties, payment_methods,
     invoice_payments, sales_receipt_invoices, role_permissions, tenant_users,
     withholdings, credit_notes, debit_notes, returns, activity_logs,
-    orders, pos_terminals, pos_shifts, reports
+    orders, pos_terminals, pos_shifts, reports, extra, companies
 )
 from app.api.deps import get_current_user
 
@@ -25,6 +25,7 @@ api_router.include_router(tenants.router, prefix="/tenants", tags=["tenants"], d
 api_router.include_router(users.router, prefix="/users", tags=["users"], dependencies=protected)
 api_router.include_router(roles.router, prefix="/roles", tags=["roles"], dependencies=protected)
 api_router.include_router(permissions.router, prefix="/permissions", tags=["permissions"], dependencies=protected)
+api_router.include_router(companies.router, prefix="/companies", tags=["companies"], dependencies=protected)
 api_router.include_router(items.router, prefix="/items", tags=["items"], dependencies=protected)
 api_router.include_router(warehouses.router, prefix="/warehouses", tags=["warehouses"], dependencies=protected)
 api_router.include_router(invoices.router, prefix="/invoices", tags=["invoices"], dependencies=protected)
@@ -50,3 +51,4 @@ api_router.include_router(orders.router, prefix="/orders", tags=["orders"], depe
 api_router.include_router(pos_terminals.router, prefix="/pos-terminals", tags=["pos-terminals"], dependencies=protected)
 api_router.include_router(pos_shifts.router, prefix="/pos-shifts", tags=["pos-shifts"], dependencies=protected)
 api_router.include_router(reports.router, prefix="/reports", tags=["reports"], dependencies=protected)
+api_router.include_router(extra.router, prefix="/extra", tags=["extra"], dependencies=protected)

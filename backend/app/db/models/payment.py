@@ -4,8 +4,10 @@ from sqlalchemy.sql import func
 from app.db.models.base import Base
 
 class PaymentMethod(Base):
+    """Payment Method - DOCUMENT.md payment_methods table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))  # DOCUMENT.md field
     name = Column(String(100), nullable=False)
     type = Column(String(50))
     provider = Column(String(100))
@@ -17,8 +19,10 @@ class PaymentMethod(Base):
     )
 
 class Payment(Base):
+    """Payment - DOCUMENT.md payments table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))
     customer_id = Column(UUID(as_uuid=True), ForeignKey('party.id', ondelete='RESTRICT'))
     payment_date = Column(DateTime(timezone=True), server_default=func.now())
     amount = Column(Numeric(18,2), nullable=False)
@@ -31,6 +35,7 @@ class Payment(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 class InvoicePayment(Base):
+    """Invoice Payment - DOCUMENT.md invoice_payments table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
     tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))
     invoice_id = Column(UUID(as_uuid=True), ForeignKey('invoice.id', ondelete='CASCADE'))

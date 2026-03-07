@@ -1,10 +1,13 @@
-from sqlalchemy import Column, String, Boolean, Text, DateTime
+from sqlalchemy import Column, String, Boolean, Text, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.sql import func
 from app.db.models.base import Base
 
 class User(Base):
+    """User - DOCUMENT.md users table"""
     id = Column(UUID(as_uuid=True), primary_key=True)
+    tenant_id = Column(UUID(as_uuid=True), ForeignKey('tenant.id', ondelete='CASCADE'))  # DOCUMENT.md field
+    company_id = Column(UUID(as_uuid=True), ForeignKey('company.id'))  # DOCUMENT.md field
     email = Column(String(255), unique=True, nullable=False)
     password_hash = Column(Text, nullable=False)
     first_name = Column(String(100))
