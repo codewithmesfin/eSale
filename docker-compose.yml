@@ -1,27 +1,28 @@
 version: '3.9'
+
 services:
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      args:
-        NODE_ENV: development
     container_name: esales_frontend
     ports:
       - "3000:3000"
     volumes:
       - ./frontend:/app
       - /app/node_modules
-      - /app/.next
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+      - NEXT_PUBLIC_API_URL=http://backend:8000/api/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
-      - web
-    command: ["npm", "run", "dev"]
+      - backend
+    networks:
+      - esales_network
 
-  web:
+  backend:
     build: ./backend
-    container_name: esales_web
+    container_name: esales_backend
     ports:
       - "8000:8000"
     env_file:
@@ -32,6 +33,8 @@ services:
     volumes:
       - ./backend:/app
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    networks:
+      - esales_network
 
   worker:
     build: ./backend
@@ -44,6 +47,8 @@ services:
     volumes:
       - ./backend:/app
     command: ["celery", "-A", "app.tasks.celery_app.celery_app", "worker", "--loglevel=INFO"]
+    networks:
+      - esales_network
 
   beat:
     build: ./backend
@@ -56,6 +61,8 @@ services:
     volumes:
       - ./backend:/app
     command: ["celery", "-A", "app.tasks.celery_app.celery_app", "beat", "--loglevel=INFO"]
+    networks:
+      - esales_network
 
   db:
     image: postgres:15-alpine
@@ -68,12 +75,20 @@ services:
       - "5432:5432"
     volumes:
       - esales_pgdata:/var/lib/postgresql/data
+    networks:
+      - esales_network
 
   redis:
     image: redis:7-alpine
     container_name: esales_redis
     ports:
       - "6379:6379"
+    networks:
+      - esales_network
+
+networks:
+  esales_network:
+    driver: bridge
 
 volumes:
   esales_pgdata:

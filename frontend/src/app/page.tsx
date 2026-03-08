@@ -11,7 +11,7 @@ export default function RootPage() {
     if (isAuthenticated) {
       router.push('/dashboard');
     } else {
-      router.push('/login');
+      router.push('/auth/login');
     }
   }, [isAuthenticated, router]);
 

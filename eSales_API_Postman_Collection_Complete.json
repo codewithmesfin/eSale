@@ -1,0 +1,1645 @@
+{
+  "info": {
+    "name": "eSales API - Complete",
+    "description": "eSales API with all endpoints and complete payloads (all required + optional attributes). Import this collection and update variables as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenant_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "company_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "warehouse_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "item_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "item_id_2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "supplier_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tax_code_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payment_method_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invoice_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payment_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pos_terminal_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shift_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "role_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "permission_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "discount_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "table_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "1. Signup",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/signup",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"test123\",\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {"key": "Content-Type", "value": "application/x-www-form-urlencoded"}
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {"key": "username", "value": "test@example.com"},
+                {"key": "password", "value": "test123"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "4. Refresh Token",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/refresh",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"your_refresh_token_here\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5. Request Password Reset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/request-password-reset",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "6. Reset Password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/reset-password",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"reset_token_here\",\n  \"new_password\": \"newpassword123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TENANTS",
+      "item": [
+        {
+          "name": "Create Tenant (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tenants/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Company\",\n  \"legal_name\": \"Test Company LLC\",\n  \"email\": \"company@example.com\",\n  \"tin\": \"123456789\",\n  \"vat_number\": \"VAT123456\",\n  \"country\": \"Ethiopia\",\n  \"region\": \"Addis Ababa\",\n  \"city\": \"Addis Ababa\",\n  \"zone\": \"Central\",\n  \"wereda\": \"01\",\n  \"kebele\": \"01\",\n  \"address\": \"123 Main Street\",\n  \"phone\": \"+251911234567\",\n  \"currency\": \"ETB\",\n  \"timezone\": \"Africa/Addis_Ababa\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List Tenants",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tenants/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "COMPANIES",
+      "item": [
+        {
+          "name": "Create Company (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/companies/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Company\",\n  \"legal_name\": \"My Company LLC\",\n  \"tin\": \"123456789\",\n  \"vat_number\": \"VAT123456\",\n  \"is_main_company\": true,\n  \"is_active\": true,\n  \"address\": \"123 Main St, Addis Ababa, Ethiopia\",\n  \"phone\": \"+251911234567\",\n  \"email\": \"info@company.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Companies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/companies/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Company",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/companies/{{company_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Company",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/companies/{{company_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"legal_name\": \"Updated Legal Name\",\n  \"phone\": \"+251911234568\",\n  \"email\": \"updated@company.com\",\n  \"address\": \"New Address\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Company",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/companies/{{company_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "WAREHOUSES",
+      "item": [
+        {
+          "name": "Create Warehouse (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/warehouses/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main Warehouse\",\n  \"code\": \"WH001\",\n  \"location\": \"Addis Ababa, Ethiopia\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List Warehouses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/warehouses/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Warehouse",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/warehouses/{{warehouse_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Warehouse",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/warehouses/{{warehouse_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Warehouse\",\n  \"code\": \"WH001\",\n  \"location\": \"New Location\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Warehouse",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/warehouses/{{warehouse_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ITEMS",
+      "item": [
+        {
+          "name": "Create Item - Product (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/items/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"product\",\n  \"item_code\": \"PROD001\",\n  \"name\": \"Test Product\",\n  \"description\": \"A test product description\",\n  \"unit\": \"pcs\",\n  \"harmonization_code\": \"1234.00\",\n  \"nature_of_supplies\": \"goods\",\n  \"is_service\": false,\n  \"is_stock_item\": true,\n  \"is_taxable\": true,\n  \"default_tax_code\": \"VAT15\",\n  \"default_price\": 100.00,\n  \"cost_price\": 50.00,\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Item - Service (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/items/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"service\",\n  \"item_code\": \"SVC001\",\n  \"name\": \"Consulting Service\",\n  \"description\": \"Professional consulting service\",\n  \"unit\": \"hour\",\n  \"is_service\": true,\n  \"is_stock_item\": false,\n  \"is_taxable\": true,\n  \"default_tax_code\": \"VAT15\",\n  \"default_price\": 200.00,\n  \"cost_price\": 100.00,\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List Items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Item",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/{{item_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/items/{{item_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"product\",\n  \"item_code\": \"PROD001\",\n  \"name\": \"Updated Product\",\n  \"description\": \"Updated description\",\n  \"unit\": \"pcs\",\n  \"default_price\": 150.00,\n  \"cost_price\": 75.00,\n  \"is_taxable\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/items/{{item_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PARTIES",
+      "item": [
+        {
+          "name": "Create Party - Customer (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/parties/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"customer\",\n  \"legal_name\": \"John Doe\",\n  \"name\": \"John Doe\",\n  \"tin\": \"123456789\",\n  \"vat_number\": \"VAT123456\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+251911234567\",\n  \"address\": \"123 Main Street, Addis Ababa\",\n  \"city\": \"Addis Ababa\",\n  \"region\": \"Addis Ababa\",\n  \"country\": \"Ethiopia\",\n  \"zone\": \"Central\",\n  \"kebele\": \"01\",\n  \"wereda\": \"01\",\n  \"house_number\": \"123\",\n  \"id_number\": \"ID123456\",\n  \"id_type\": \"national_id\",\n  \"tax_id\": \"TAX123456\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Party - Supplier (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/parties/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"supplier\",\n  \"legal_name\": \"ABC Suppliers PLC\",\n  \"name\": \"ABC Suppliers\",\n  \"tin\": \"987654321\",\n  \"vat_number\": \"VAT654321\",\n  \"email\": \"supplier@example.com\",\n  \"phone\": \"+251911234568\",\n  \"address\": \"456 Supplier Ave\",\n  \"city\": \"Addis Ababa\",\n  \"country\": \"Ethiopia\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List Parties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/parties/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Party",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/parties/{{customer_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Party",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/parties/{{customer_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"legal_name\": \"Updated Name\",\n  \"phone\": \"+251911234569\",\n  \"email\": \"updated@example.com\",\n  \"address\": \"New Address\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Party",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/parties/{{customer_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TAX CODES",
+      "item": [
+        {
+          "name": "Create Tax Code - VAT (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tax-codes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"VAT15\",\n  \"description\": \"15% Value Added Tax\",\n  \"rate\": 15.00,\n  \"tax_type\": \"VAT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Tax Code - EXCISE (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tax-codes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"EXCISE10\",\n  \"description\": \"10% Excise Tax\",\n  \"rate\": 10.00,\n  \"tax_type\": \"EXCISE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Tax Code - WITHHOLD (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tax-codes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"WHT2\",\n  \"description\": \"2% Withholding Tax\",\n  \"rate\": 2.00,\n  \"tax_type\": \"WITHHOLD\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Tax Codes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tax-codes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Tax Code",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tax-codes/{{tax_code_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Tax Code",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/tax-codes/{{tax_code_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"VAT15\",\n  \"description\": \"15% VAT (Updated)\",\n  \"rate\": 15.00,\n  \"tax_type\": \"VAT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Tax Code",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tax-codes/{{tax_code_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PAYMENT METHODS",
+      "item": [
+        {
+          "name": "Create Payment Method - Cash (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cash\",\n  \"type\": \"cash\",\n  \"provider\": null,\n  \"account_number\": null,\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Payment Method - Bank (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bank Transfer\",\n  \"type\": \"bank\",\n  \"provider\": \"Commercial Bank of Ethiopia\",\n  \"account_number\": \"1234567890\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Payment Method - Card (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Credit Card\",\n  \"type\": \"card\",\n  \"provider\": \"Visa/MasterCard\",\n  \"account_number\": \"****1234\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Payment Method - Mobile (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mobile Money\",\n  \"type\": \"mobile\",\n  \"provider\": \"Telebir\",\n  \"account_number\": \"+251911234567\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Payment Method - POS (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"POS Terminal\",\n  \"type\": \"pos\",\n  \"provider\": \"CBE POS\",\n  \"account_number\": \"POS001\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List Payment Methods",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payment-methods/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Payment Method",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payment-methods/{{payment_method_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Payment Method",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/payment-methods/{{payment_method_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Payment Method\",\n  \"type\": \"cash\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Payment Method",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/payment-methods/{{payment_method_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "INVOICES",
+      "item": [
+        {
+          "name": "Create Invoice (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invoices/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Idempotency-Key", "value": "unique-invoice-key-001"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"currency\": \"ETB\",\n  \"exchange_rate\": 1,\n  \"payment_mode\": \"cash\",\n  \"payment_term\": \"immediate\",\n  \"transaction_type\": \"B2B\",\n  \"document_type\": \"INV\",\n  \"items\": [\n    {\n      \"item_id\": \"{{item_id}}\",\n      \"quantity\": 2,\n      \"unit_price\": 100.00,\n      \"discount\": 0,\n      \"tax_code\": \"VAT15\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Invoices",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/invoices/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Invoice",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/invoices/{{invoice_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Invoice",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/invoices/{{invoice_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"currency\": \"ETB\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Invoice",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/invoices/{{invoice_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PAYMENTS",
+      "item": [
+        {
+          "name": "Create Payment (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payments/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Idempotency-Key", "value": "unique-payment-key-001"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"amount\": 230.00,\n  \"currency\": \"ETB\",\n  \"exchange_rate\": 1,\n  \"payment_method_id\": \"{{payment_method_id}}\",\n  \"reference_number\": \"PAY-001\",\n  \"status\": \"posted\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Payments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payments/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payments/{{payment_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/payments/{{payment_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"amount\": 250.00,\n  \"currency\": \"ETB\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/payments/{{payment_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "RECEIPTS",
+      "item": [
+        {
+          "name": "Create Receipt (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/receipts/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receipt_number\": \"RCP-001\",\n  \"receipt_type\": \"Sales Receipt\",\n  \"reason\": \"Payment received for invoice\",\n  \"receipt_date\": \"2026-03-07T10:00:00Z\",\n  \"manual_receipt_number\": \"MAN-001\",\n  \"source_system_type\": \"POS\",\n  \"source_system_number\": \"POS001\",\n  \"currency\": \"ETB\",\n  \"exchange_rate\": 1,\n  \"collected_amount\": 230.00,\n  \"seller_tin\": \"123456789\",\n  \"invoice_id\": \"{{invoice_id}}\",\n  \"payment_mode\": \"Cash\",\n  \"cheque_number\": null,\n  \"cpo_number\": null,\n  \"document_number\": \"DOC-001\",\n  \"collector_name\": \"Cashier John\",\n  \"payment_service_provider\": null,\n  \"other_payment_service_provider_name\": null,\n  \"account_number\": null,\n  \"transaction_number\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "List Receipts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/receipts/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/receipts/:receipt_id",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ORDERS",
+      "item": [
+        {
+          "name": "Create Order (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_number\": \"ORD-001\",\n  \"customer_id\": \"{{customer_id}}\",\n  \"status\": \"pending\",\n  \"expected_delivery_date\": \"2026-03-15T12:00:00Z\",\n  \"subtotal\": 200.00,\n  \"discount_total\": 0,\n  \"tax_total\": 30.00,\n  \"grand_total\": 230.00,\n  \"notes\": \"Urgent order - please expedite\",\n  \"items\": [\n    {\n      \"item_id\": \"{{item_id}}\",\n      \"item_variant_id\": null,\n      \"line_number\": 1,\n      \"product_description\": \"Test Product\",\n      \"quantity\": 2,\n      \"unit\": \"pcs\",\n      \"unit_price\": 100.00,\n      \"discount\": 0,\n      \"tax_code\": \"VAT15\",\n      \"tax_amount\": 30.00,\n      \"total_line_amount\": 230.00\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/{{order_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/orders/{{order_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\",\n  \"notes\": \"Order confirmed\",\n  \"expected_delivery_date\": \"2026-03-20T12:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/orders/{{order_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Order Items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/{{order_id}}/items",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Add Order Item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/{{order_id}}/items",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": \"{{item_id_2}}\",\n  \"line_number\": 2,\n  \"product_description\": \"Another Product\",\n  \"quantity\": 1,\n  \"unit\": \"pcs\",\n  \"unit_price\": 50.00,\n  \"discount\": 0,\n  \"tax_code\": \"VAT15\",\n  \"tax_amount\": 7.50,\n  \"total_line_amount\": 57.50\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "POS TERMINALS",
+      "item": [
+        {
+          "name": "Create POS Terminal (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pos-terminals/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main POS Terminal\",\n  \"terminal_code\": \"POS001\",\n  \"location\": \"Addis Ababa Store - Front Counter\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "List POS Terminals",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pos-terminals/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get POS Terminal",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pos-terminals/{{pos_terminal_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Update POS Terminal",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pos-terminals/{{pos_terminal_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated POS Terminal\",\n  \"terminal_code\": \"POS001\",\n  \"location\": \"New Location\",\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete POS Terminal",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/pos-terminals/{{pos_terminal_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POS SHIFTS",
+      "item": [
+        {
+          "name": "Open Shift (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pos-shifts/open",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pos_terminal_id\": \"{{pos_terminal_id}}\",\n  \"opening_cash\": 1000.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Close Shift (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pos-shifts/{{shift_id}}/close",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"actual_cash\": 1500.00,\n  \"notes\": \"Shift closed successfully. Total sales: 500.00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Shifts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pos-shifts/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Shift",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pos-shifts/{{shift_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Shift Transactions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pos-shifts/{{shift_id}}/transactions",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Create Shift Transaction (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pos-shifts/transactions",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift_id\": \"{{shift_id}}\",\n  \"invoice_id\": \"{{invoice_id}}\",\n  \"payment_id\": \"{{payment_id}}\",\n  \"transaction_type\": \"sale\",\n  \"amount\": 230.00,\n  \"reference_number\": \"REF-001\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLES & PERMISSIONS",
+      "item": [
+        {
+          "name": "Create Role (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/roles/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin\",\n  \"description\": \"Administrator role with full access\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Roles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/roles/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Create Permission (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/permissions/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resource\": \"invoices\",\n  \"action\": \"create\",\n  \"description\": \"Permission to create invoices\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Permissions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/permissions/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Assign Role Permission",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/role-permissions/?role_id={{role_id}}&permission_id={{permission_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Role Permissions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/role-permissions/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REPORTS",
+      "item": [
+        {
+          "name": "Get X-Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/x-report/{{shift_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Z-Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/z-report/{{shift_id}}",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Daily Sales",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/daily-sales?start_date=2026-01-01&end_date=2026-12-31",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Get Inventory Balance",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/inventory-balance",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CREDIT NOTES",
+      "item": [
+        {
+          "name": "Create Credit Note",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/credit-notes/?invoice_id={{invoice_id}}&amount=50&reason=Customer%20return",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Credit Notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/credit-notes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DEBIT NOTES",
+      "item": [
+        {
+          "name": "Create Debit Note",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/debit-notes/?invoice_id={{invoice_id}}&amount=25&reason=Price%20adjustment",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Debit Notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/debit-notes/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "RETURNS",
+      "item": [
+        {
+          "name": "Create Return",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/returns/?invoice_id={{invoice_id}}&item_id={{item_id}}&quantity=1&reason=Defective%20item",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Returns",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/returns/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "WITHHOLDINGS",
+      "item": [
+        {
+          "name": "Create Withholding",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/withholdings/?receipt_number=WH-001&amount=100",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Withholdings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/withholdings/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API CREDENTIALS",
+      "item": [
+        {
+          "name": "Create API Credential",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api-credentials/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Production API Key\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List API Credentials",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api-credentials/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "E-INVOICE CREDENTIALS",
+      "item": [
+        {
+          "name": "Create E-Invoice Credential",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/einvoice-credentials/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": \"test_client\",\n  \"client_secret\": \"test_secret_key\",\n  \"api_key\": \"test_api_key\",\n  \"tin\": \"123456789\",\n  \"vat_number\": \"VAT123456\",\n  \"environment\": \"sandbox\",\n  \"base_url\": \"https://sandbox-api.etax.gov.et\",\n  \"token_endpoint\": \"https://sandbox-api.etax.gov.et/oauth/token\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List E-Invoice Credentials",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/einvoice-credentials/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "INVOICE PAYMENTS",
+      "item": [
+        {
+          "name": "Create Invoice Payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invoice-payments/?invoice_id={{invoice_id}}&payment_id={{payment_id}}&amount_applied=230",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "List Invoice Payments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/invoice-payments/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ACTIVITY LOGS",
+      "item": [
+        {
+          "name": "List Activity Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/activity-logs/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "EXTRA - DISCOUNTS",
+      "item": [
+        {
+          "name": "Create Discount (ALL ATTRIBUTES)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/extra/discounts",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Summer Sale 20%\",\n  \"type\": \"percentage\",\n  \"level\": \"order\",\n  \"value\": 20.00,\n  \"start_date\": \"2026-01-01T00:00:00Z\",\n  \"end_date\": \"2026-12-31T23:59:59Z\",\n  \"usage_limit\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "List Discounts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/extra/discounts",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Create Discount Application",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/extra/discount-applications",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discount_id\": \"{{discount_id}}\",\n  \"invoice_id\": \"{{invoice_id}}\",\n  \"applied_value\": 20.00\n}"
+            }
+          }
+        },
+        {
+          "name": "List Discount Applications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/extra/discount-applications",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "EXTRA - BOM",
+      "item": [
+        {
+          "name": "Create Bill of Materials",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/extra/boms",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": \"{{item_id}}\",\n  \"name\": \"Product BOM\",\n  \"items\": [\n    {\n      \"ingredient_item_id\": \"{{item_id_2}}\",\n      \"quantity\": 2,\n      \"unit\": \"pcs\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Bills of Materials",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/extra/boms",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "EXTRA - RESTAURANT",
+      "item": [
+        {
+          "name": "Create Restaurant Table",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/extra/restaurant/tables",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Table 1\",\n  \"seats\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "List Restaurant Tables",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/extra/restaurant/tables",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        },
+        {
+          "name": "Create Waiter Assignment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/extra/restaurant/waiter-assignments",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift_id\": \"{{shift_id}}\",\n  \"waiter_id\": \"4d03accc-0633-46b6-a664-44a952404ff1\",\n  \"table_id\": \"{{table_id}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Waiter Assignments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/extra/restaurant/waiter-assignments",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "USERS",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"password123\",\n  \"first_name\": \"New\",\n  \"last_name\": \"User\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
